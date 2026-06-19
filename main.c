@@ -16,38 +16,6 @@ typedef struct {
   Vector2 diff;
 } circle_info;
 
-// later one have a higher priority
-// go from last to current, to see if covered, if covered at where the mouse is,
-// then don't move
-bool canDrag(int current, Vector2 mouse_pose, circle_info **list, int len) {
-  for (int i = len - 1; i >= current; i--) {
-  }
-}
-
-// TODO: deal with the priority and layers
-// maybe need circle's list to detect which one is on the top and if covered
-// void dragCircle(circle_info *info, circle_info **list, int len) {
-//   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-//     Vector2 pose = GetMousePosition();
-//     if (Vector2Distance(pose, info->pose) <= info->radius) {
-//       info->dragged = true;
-//
-//       info->diff = Vector2Subtract(info->pose, pose);
-//     }
-//   }
-//   if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
-//     info->dragged = false;
-//   }
-//
-//   if (info->dragged == true) {
-//     info->pose = Vector2Add(GetMousePosition(), info->diff);
-//     info->pose.x = Clamp(info->pose.x, 0, info->max_pose.x);
-//     info->pose.y = Clamp(info->pose.y, 0, info->max_pose.y);
-//   }
-//
-//   DrawCircle(info->pose.x, info->pose.y, info->radius, info->color);
-// }
-
 void circleList(int *dragged, circle_info **list, int len) {
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     Vector2 pose = GetMousePosition();
