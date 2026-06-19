@@ -76,6 +76,69 @@ void circleList(int *dragged, circle_info **list, int len) {
   }
 }
 
+Vector2 intefere_point(int light, double theta, circle_info **list, int len) {
+  double maxLen = 9999;
+
+  double dx = cos(theta);
+  double dy = sin(theta);
+
+  Vector2 center = list[light]->pose;
+
+  for (int i = 0; i < len; i++) {
+
+    if (i == light) {
+      continue;
+    }
+
+    double mx = center.x - list[i]->pose.x;
+    double my = center.y - list[i]->pose.y;
+
+    double r = list[i]->radius;
+
+    double b = 2 * (mx * dx + my * dy);
+    double c = mx * mx + my * my - r * r;
+
+    double delta = b * b - 4 * c;
+
+    if (delta < 0) {
+      continue;
+    }
+
+    double sqrt_delta = sqrt(delta);
+
+    double t1 = (-b - sqrt_delta) / 2;
+    double t2 = (-b + sqrt_delta) / 2;
+
+    if (t1 < 0 && t2 < 0) {
+      continue;
+    }
+
+    double smaller = (t1 < t2) ? t1 : t2;
+    if (smaller < 0.0) {
+      smaller = (t1 < t2) ? t2 : t1;
+    }
+
+    if (smaller < maxLen) {
+      maxLen = smaller;
+    }
+  }
+
+  double x = center.x + maxLen * dx;
+  double y = center.y + maxLen * dy;
+
+  return (Vector2){.x = x, .y = y};
+}
+
+void renderShine(int light, circle_info **list, int len) {
+  int step_count = 360;
+  for (int i = 0; i < step_count; i++) {
+    double theta = 2 * M_PI / step_count * i;
+    Vector2 center = list[light]->pose;
+    Vector2 p = intefere_point(light, theta, list, len);
+    DrawLineV(center, p, GOLD);
+  }
+}
+
 int main() {
   InitWindow(WIDTH, HEIGHT, "ray-tracing");
   SetTargetFPS(FPS);
@@ -101,6 +164,7 @@ int main() {
     ClearBackground(BLACK);
 
     circleList(&dragged, circle_list, 2);
+    renderShine(1, circle_list, 2);
 
     EndDrawing();
   }
