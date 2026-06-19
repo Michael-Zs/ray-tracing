@@ -149,13 +149,21 @@ int main() {
       .color = WHITE,
       .radius = 100};
 
+  circle_info cir2 = {
+      .pose = {.x = (double)WIDTH * 0.25, .y = (double)HEIGHT * 0.25},
+      .max_pose = {.x = (double)WIDTH, .y = (double)HEIGHT},
+      .color = BLUE,
+      .radius = 50};
+
   circle_info cir_light = {
       .pose = {.x = (double)WIDTH * 0.75, .y = (double)HEIGHT * 0.75},
       .max_pose = {.x = (double)WIDTH, .y = (double)HEIGHT},
       .color = GOLD,
       .radius = 30};
 
-  circle_info *circle_list[2] = {&cir1, &cir_light};
+  int len = 3;
+
+  circle_info *circle_list[3] = {&cir1, &cir2, &cir_light};
 
   int dragged = -1;
 
@@ -163,8 +171,8 @@ int main() {
     BeginDrawing();
     ClearBackground(BLACK);
 
-    circleList(&dragged, circle_list, 2);
-    renderShine(1, circle_list, 2);
+    circleList(&dragged, circle_list, len);
+    renderShine(2, circle_list, len);
 
     EndDrawing();
   }
